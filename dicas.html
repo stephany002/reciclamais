@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dicas Práticas | Recicla+</title>
+<meta name="description" content="Mais de 75 dicas detalhadas para reduzir, reutilizar e reciclar em casa, escola, trabalho, rua e compras — com explicações, exemplos, imagens e impacto real.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter','Segoe UI',sans-serif;background:#f9fbfc;color:#2d3436;line-height:1.8;overflow-x:hidden;background-image:radial-gradient(circle at 10% 20%, rgba(39,174,96,0.03) 0%, transparent 20%),radial-gradient(circle at 90% 80%, rgba(46,204,113,0.03) 0%, transparent 20%);} 
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+header{background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);padding:18px 3%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(39,174,96,0.1);} 
+.site-name{font-size:29px;font-weight:800;color:#27ae60;letter-spacing:-0.8px;background:linear-gradient(90deg,#27ae60,#2ecc71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;} 
+nav ul{display:flex;list-style:none;gap:32px;} 
+nav ul li a{text-decoration:none;color:#555e66;font-weight:600;font-size:15px;transition:all 0.3s ease;position:relative;padding:6px 0;} 
+nav ul li a:hover{color:#27ae60;} 
+nav ul li a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:linear-gradient(90deg,#27ae60,#2ecc71);transition:all 0.3s ease;transform:translateX(-50%);border-radius:1px;} 
+nav ul li a:hover::after{width:100%;}
+
+.banner{
+    position:relative;
+    background:linear-gradient(135deg,#1a8b4f,#27ae60);
+    color:white;
+    padding:80px 3% 100px;
+    text-align:center;
+    overflow:hidden;
+}
+.banner h1{font-size:46px;font-weight:800;margin-bottom:16px;letter-spacing:-1px;}
+.banner p{font-size:22px;font-weight:500;max-width:900px;margin:0 auto;line-height:1.6;}
+.wave{position:absolute;bottom:0;left:0;width:100%;height:60px;background:#2ecc71;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:0.7;z-index:1;}
+.wave::before{content:'';position:absolute;top:-30px;left:0;width:100%;height:60px;background:#2ecc71;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:0.5;}
+
+section{padding:0px 3% 130px;width:100%;margin:0 auto;position:relative;z-index:2;} 
+.intro{font-size:19px;color:#3a4a4f;max-width:1100px;margin:0 auto 60px;text-align:center;line-height:1.9;} 
+.dica{margin:55px 0;background:white;padding:50px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,0.09);border-left:8px solid #27ae60;position:relative;overflow:hidden;} 
+.dica::before{content:'';position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,#27ae60,#2ecc71);} 
+.dica h2{font-size:30px;color:#1a8b4f;margin-bottom:20px;} 
+.dica img{width:100%;height:260px;object-fit:cover;border-radius:16px;margin:22px 0;} 
+.dica p{font-size:17.5px;line-height:1.9;color:#2d3436;} 
+.passo{background:#f0fdf4;padding:22px;border-radius:16px;border-left:7px solid #27ae60;margin:20px 0;font-size:17px;line-height:1.8;} 
+.passo h3{font-size:20px;margin-bottom:12px;color:#1a8b4f;} 
+.passo ol{padding-left:24px;} 
+footer{background:#1a8b4f;color:white;padding:45px 3%;text-align:center;font-size:15.5px;} 
+
+main {
+    padding: 90px 3% 130px;
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* 2. CSS DO MENU HAMBÚRGUER (apague qualquer outro CSS de .hamburger que você tenha e cole só este bloco) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 8px;
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #27ae60;
+    border-radius: 2px;
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+.hamburger span::before,
+.hamburger span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger span::before { top: -9px; }
+.hamburger span::after { top: 9px; }
+
+.hamburger.active span { background: transparent; }
+.hamburger.active span::before { transform: translateY(9px) rotate(45deg); }
+.hamburger.active span::after { transform: translateY(-9px) rotate(-45deg); }
+
+@media (max-width: 750px) {
+    .hamburger { 
+        display: block; 
+        margin-left: auto;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 90px 30px 50px;
+        gap: 36px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        border-radius: 0 0 20px 20px;
+        transform: translateY(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+    }
+
+    nav ul.open {
+        transform: translateY(0);
+    }
+
+    nav ul li a {
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- 1. HEADER (substitua o seu header inteiro por este) -->
+<header>
+    <div class="site-name">Recicla+</div>
+
+    <!-- BOTÃO HAMBÚRGUER -->
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">início</a></li>
+            <li><a href="3rs.html">3R's</a></li>
+            <li><a href="dicas.html">dicas</a></li>
+            <li><a href="impactos.html">impactos</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="banner">
+    <h1>Dicas Práticas</h1>
+    <p>Pequenas mudanças no dia a dia não são apenas gestos simbólicos — são ações concretas que reduzem o desperdício, economizam recursos naturais, diminuem a poluição e protegem o meio ambiente. Aqui estão mais de 75 dicas detalhadas, organizadas por ambiente, com explicações completas, exemplos reais, imagens que inspiram e dados que comprovam o impacto.</p>
+    <div class="wave"></div>
+</section>
+
+<main>
+<p class="intro">Você não precisa ser ativista ambiental para fazer a diferença. Cada pessoa que adota uma dessas práticas contribui para um planeta mais limpo, saudável e sustentável. As dicas são organizadas em 5 ambientes: <strong>casa, escola, trabalho, rua e compras</strong>. Escolha uma, comece hoje — e veja o impacto se multiplicar na sua vida e na comunidade.</p>
+
+<section>
+    <div class="dica">
+        <h2>Em Casa</h2>
+        <img src="https://s2.glbimg.com/A_IZmkEn1lddlwX0gRXSMdKR9KM=/620x455/e.glbimg.com/og/ed/f/original/2018/10/01/como-fazer-uma-composteira.jpg" alt="Composteira caseira">
+        <p><strong>Compostagem doméstica:</strong> Transforme restos de frutas e verduras em adubo e reduza até 30% do lixo da sua casa.</p>
+        <div class="passo">
+            <h3>Como fazer na prática:</h3>
+            <ol>
+                <li>Separe um balde ou caixa com tampa (mín. 20L).</li>
+                <li>Faça furos no fundo para ventilação.</li>
+                <li>Coloque uma camada de terra e adicione minhocas.</li>
+                <li>Deposite restos vegetais (cascas, folhas, borra de café).</li>
+                <li>Cubra sempre com terra ou serragem.</li>
+                <li>Misture 1x por semana; em 45–60 dias vira adubo.</li>
+            </ol>
+        </div>
+        <p class="impacto" style="margin-top:25px;font-size:16.5px;color:#1a8b4f;font-weight:600;">Ao compostar, você impede que resíduos orgânicos liberem metano nos aterros — um gás 28x mais potente que o CO₂. Além disso, produz adubo natural e reduz a necessidade de fertilizantes químicos.</p>
+    </div>
+
+    <!-- NA ESCOLA -->
+    <div class="dica">
+        <h2>Na Escola</h2>
+        <img src="https://cbk.com.br/wp-content/uploads/2021/02/coleta_seletiva.png" alt="Lixeiras coloridas na escola">
+        <p><strong>Separação simples de resíduos:</strong> Ter quatro lixeiras por cor ajuda os alunos a aprenderem na prática sobre reciclagem.</p>
+        <div class="passo">
+            <h3>Como implementar:</h3>
+            <ol>
+                <li>Use as cores oficiais: azul (papel), vermelho (plástico), verde (vidro), amarelo (metal).</li>
+                <li>Coloque cartazes com exemplos do que vai em cada lixeira.</li>
+                <li>Faça uma explicação prática em sala.</li>
+                <li>Deixe os alunos responsáveis pela manutenção.</li>
+            </ol>
+        </div>
+        <p class="impacto" style="margin-top:25px;font-size:16.5px;color:#1a8b4f;font-weight:600;">A separação correta aumenta a reciclagem e reduz o lixo enviado aos aterros. Além disso, ensina sustentabilidade de forma prática para centenas de alunos diariamente.</p>
+    </div>
+
+    <!-- NO TRABALHO -->
+    <div class="dica">
+        <h2>No Trabalho</h2>
+        <img src="https://selbetti.com.br/site/uploads/2024/10/AdobeStock_827219216-scaled.jpeg" alt="Escritório sustentável">
+        <p><strong>Impressão consciente:</strong> Uma regra simples que reduz drasticamente o desperdício de papel.</p>
+        <div class="passo">
+            <h3>Colocando em prática:</h3>
+            <ol>
+                <li>Defina impressão frente e verso como padrão.</li>
+                <li>Use lembretes próximos à impressora.</li>
+                <li>Crie uma caixa de rascunhos com folhas já usadas.</li>
+                <li>Mostre mensalmente a economia gerada.</li>
+            </ol>
+        </div>
+        <p class="impacto" style="margin-top:25px;font-size:16.5px;color:#1a8b4f;font-weight:600;">Menos papel significa menos árvores derrubadas, menos água e energia consumidas na produção e menos lixo corporativo acumulado.</p>
+    </div>
+
+    <!-- NA RUA -->
+    <div class="dica">
+        <h2>Na Rua</h2>
+        <img src="https://cdnpm.dhost.cloud/imagens/WhatsApp-Image-2022-04-24-at-09.38.40.jpeg" alt="Mutirão de limpeza">
+        <p><strong>Mutirões de limpeza:</strong> Uma ação simples que evita que o lixo alcance bueiros e rios.</p>
+        <div class="passo">
+            <h3>Como organizar:</h3>
+            <ol>
+                <li>Escolha uma área para limpeza.</li>
+                <li>Convide vizinhos ou amigos.</li>
+                <li>Leve luvas, sacos e álcool.</li>
+                <li>Separe recicláveis ao final.</li>
+            </ol>
+        </div>
+        <p class="impacto" style="margin-top:25px;font-size:16.5px;color:#1a8b4f;font-weight:600;">Mutirões impedem que resíduos poluam rios e oceanos, reduzem enchentes causadas por bueiros entupidos e fortalecem a consciência ambiental coletiva.</p>
+    </div>
+
+    <!-- NAS COMPRAS -->
+    <div class="dica">
+        <h2>Nas Compras</h2>
+        <img src="https://www.iberdrola.com/documents/20125/40588/granel_746x419.jpg/f98ca9f9-0f1d-ee80-31e7-c2bd3c20eec0?t=1627467160432" alt="Compras a granel">
+        <p><strong>Comprar a granel:</strong> Reduz embalagens e permite comprar somente o necessário.</p>
+        <div class="passo">
+            <h3>Como começar:</h3>
+            <ol>
+                <li>Use potes ou sacos reutilizáveis.</li>
+                <li>Busque mercados que vendem a granel.</li>
+                <li>Identifique os potes para organização.</li>
+                <li>Armazene em local seco.</li>
+            </ol>
+        </div>
+        <p class="impacto" style="margin-top:25px;font-size:16.5px;color:#1a8b4f;font-weight:600;">Comprar a granel reduz drasticamente o uso de embalagens plásticas descartáveis e diminui a poluição gerada por elas, além de incentivar um consumo mais consciente.</p>
+    </div></div>
+
+</section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Recicla+ Campinas. Uma dica por dia. Um planeta mais vivo.</p>
+</footer>
+
+<!-- 3. SCRIPT DO MENU (coloque antes do </body>, pode apagar qualquer outro script de menu que tenha) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.hamburger');
+    const menu = document.querySelector('nav ul');
+
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Fecha ao clicar em qualquer link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                btn.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>

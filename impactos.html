@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impactos Ambientais | Recicla+</title>
+<meta name="description" content="Como suas ações afetam oceanos, florestas, ar, solo e água. Explicado de forma clara, com dados reais e exemplos práticos.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter','Segoe UI',sans-serif;background:#f9fbfc;color:#2d3436;line-height:1.8;overflow-x:hidden;background-image:radial-gradient(circle at 10% 20%, rgba(39,174,96,0.03) 0%, transparent 20%),radial-gradient(circle at 90% 80%, rgba(46,204,113,0.03) 0%, transparent 20%);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+header{background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);padding:18px 3%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(39,174,96,0.1);}
+.site-name{font-size:29px;font-weight:800;color:#27ae60;letter-spacing:-0.8px;background:linear-gradient(90deg,#27ae60,#2ecc71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+nav ul{display:flex;list-style:none;gap:32px;}
+nav ul li a{text-decoration:none;color:#555e66;font-weight:600;font-size:15px;transition:all 0.3s ease;position:relative;padding:6px 0;}
+nav ul li a:hover{color:#27ae60;}
+nav ul li a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:linear-gradient(90deg,#27ae60,#2ecc71);transition:all 0.3s ease;transform:translateX(-50%);border-radius:1px;}
+nav ul li a:hover::after{width:100%;}
+
+/* BANNER VERDE COM ONDINHA */
+.banner{
+    position:relative;
+    background:linear-gradient(135deg,#1a8b4f,#27ae60);
+    color:white;
+    padding:80px 3% 100px;
+    text-align:center;
+    overflow:hidden;
+}
+.banner h1{
+    font-size:46px;
+    font-weight:800;
+    margin-bottom:16px;
+    letter-spacing:-1px;
+}
+.banner p{
+    font-size:22px;
+    font-weight:500;
+    max-width:900px;
+    margin:0 auto;
+    line-height:1.6;
+}
+
+/* ONDINHA VERDE MAIS CLARO NA PARTE INFERIOR */
+.wave{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:60px;
+    background: #2ecc71;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    opacity:0.7;
+    z-index:1;
+}
+.wave::before{
+    content:'';
+    position:absolute;
+    top:-30px;
+    left:0;
+    width:100%;
+    height:60px;
+    background: #2ecc71;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    opacity:0.5;
+}
+
+main{padding:90px 3% 130px;max-width:1300px;margin:0 auto;position:relative;z-index:2;}
+.intro{font-size:19px;color:#3a4a4f;max-width:1100px;margin:0 auto 60px;text-align:center;line-height:1.9;}
+.impacto{margin:55px 0;background:white;padding:50px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,0.09);border-left:8px solid #27ae60;position:relative;overflow:hidden;}
+.impacto::before{content:'';position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,#27ae60,#2ecc71);}
+.impacto h2{font-size:30px;color:#1a8b4f;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.impacto img{width:100%;height:260px;object-fit:cover;border-radius:16px;margin:22px 0;}
+.positivo, .negativo{padding:24px;border-radius:16px;margin:20px 0;font-size:17.5px;line-height:1.9;}
+.positivo{background:#e8f7f0;color:#27ae60;border-left:7px solid #27ae60;}
+.negativo{background:#fdf2f2;color:#c0392b;border-left:7px solid #e74c3c;}
+.example{background:#f0fdf4;padding:22px;border-radius:16px;margin:20px 0;font-size:17px;line-height:1.8;border-left:7px solid #27ae60;}
+.myth{background:#fff8f0;padding:22px;border-radius:16px;border-left:7px solid #f39c12;margin:20px 0;font-size:17px;}
+.source{font-size:14px;color:#7f8c8d;margin-top:20px;text-align:right;}
+.source a{color:#27ae60;text-decoration:none;}
+footer{background:#1a8b4f;color:white;padding:45px 3%;text-align:center;font-size:15.5px;}
+
+/* RESPONSIVO */
+@media (max-width:768px){
+    .banner{padding:60px 5% 90px;}
+    .banner h1{font-size:36px;}
+    .banner p{font-size:19px;}
+    .wave{height:40px;}
+    .wave::before{top:-20px;height:40px;}
+    .impacto{padding:40px;}
+    .impacto h2{font-size:27px;}
+}
+
+/* 2. CSS DO MENU HAMBÚRGUER (apague qualquer outro CSS de .hamburger que você tenha e cole só este bloco) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 8px;
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #27ae60;
+    border-radius: 2px;
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+.hamburger span::before,
+.hamburger span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger span::before { top: -9px; }
+.hamburger span::after { top: 9px; }
+
+.hamburger.active span { background: transparent; }
+.hamburger.active span::before { transform: translateY(9px) rotate(45deg); }
+.hamburger.active span::after { transform: translateY(-9px) rotate(-45deg); }
+
+@media (max-width: 750px) {
+    .hamburger { 
+        display: block; 
+        margin-left: auto;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 90px 30px 50px;
+        gap: 36px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        border-radius: 0 0 20px 20px;
+        transform: translateY(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+    }
+
+    nav ul.open {
+        transform: translateY(0);
+    }
+
+    nav ul li a {
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- 1. HEADER (substitua o seu header inteiro por este) -->
+<header>
+    <div class="site-name">Recicla+</div>
+
+    <!-- BOTÃO HAMBÚRGUER -->
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">início</a></li>
+            <li><a href="3rs.html">3R's</a></li>
+            <li><a href="dicas.html">dicas</a></li>
+            <li><a href="impactos.html">impactos</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- BANNER VERDE COM ONDINHA -->
+<section class="banner">
+    <h1>Impactos Ambientais</h1>
+    <p>Cada escolha que fazemos — desde o que jogamos fora até o que consumimos — altera o equilíbrio do planeta. Aqui, você entende como.</p>
+    <div class="wave"></div>
+</section>
+
+<main>
+    <p class="intro">Cada ação que tomamos pode afetar o meio ambiente de mais de uma maneira. Um copo descartável jogado no chão, por exemplo, não é apenas lixo: ele pode ser levado pela chuva até um rio, chegar ao mar e ser ingerido por um animal. Da mesma forma, uma sacola plástica usada uma única vez demora centenas de anos para se decompor e, enquanto isso, libera substâncias tóxicas no solo. Por outro lado, decisões simples como separar o lixo para reciclagem, reutilizar uma garrafa de vidro ou reduzir o tempo de banho economizam recursos naturais, diminuem a poluição e preservam ecossistemas inteiros. Nesta página, vamos analisar cinco áreas fundamentais — oceanos, florestas, ar, solo e água — mostrando exatamente como nossos hábitos diários influenciam cada uma delas, com dados reais e exemplos práticos.</p>
+
+    <!-- ==================== OCEANOS ==================== -->
+    <div class="impacto">
+        <h2>Oceanos</h2>
+        <img src="https://veja.abril.com.br/wp-content/uploads/2020/03/tartaruga-plc3a1stico.jpg?crop=1&resize=1212,909" alt="Tartaruga marinha com plástico">
+        <p>Os oceanos são vastos e responsáveis por regular o clima do planeta, produzir mais de 50% do oxigênio que respiramos e abrigar a maior parte da biodiversidade terrestre. No entanto, estão sob ameaça direta do lixo humano, especialmente plásticos.</p>
+        
+        <div class="positivo">
+            <strong>Você ajuda quando:</strong> evita plásticos de uso único (canudos, copos, sacolas), recicla corretamente e participa de limpezas costeiras. Uma garrafa PET reciclada evita que ela fique 450 anos no ambiente.
+        </div>
+        
+        <div class="negativo">
+            <strong>Você prejudica quando:</strong> usa produtos descartáveis plásticos ou joga lixo no chão. Anualmente, <strong>8 a 12 milhões de toneladas de plástico</strong> entram nos oceanos — equivalente a um caminhão de lixo por minuto. Isso forma ilhas de lixo e mata <strong>1 milhão de animais marinhos por ano</strong>.
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo real:</strong> Em 2018, uma baleia foi encontrada morta na Tailândia com <strong>8 kg de plástico no estômago</strong>. Ela ingeriu sacolas, redes e embalagens que pareciam comida.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “O plástico some com o tempo.” <strong>Verdade:</strong> Ele se fragmenta em microplásticos (<5mm>), entra na cadeia alimentar e já foi encontrado em peixes, sal e até na água que bebemos.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://www.unep.org/" target="_blank">ONU Meio Ambiente</a>, <a href="https://www.wwf.org.br/" target="_blank">WWF Brasil</a></div>
+    </div>
+
+    <!-- ==================== FLORESTAS ==================== -->
+    <div class="impacto">
+        <h2>Florestas</h2>
+        <img src="https://blog.brkambiental.com.br/wp-content/uploads/2020/02/preserva%C3%A7%C3%A3o-da-amaz%C3%B4nia.jpg" alt="Floresta tropical preservada">
+        <p>As florestas são os pulmões do planeta. Elas absorvem dióxido de carbono (CO₂), produzem oxigênio, regulam o clima e abrigam 80% da biodiversidade terrestre. A Amazônia, por exemplo, influencia chuvas em todo o Brasil.</p>
+        
+        <div class="positivo">
+            <strong>Você ajuda quando:</strong> recicla papel, usa cadernos reutilizáveis e evita desperdício de impressão. <strong>Reciclar 1 tonelada de papel salva 17 árvores adultas</strong> e evita a emissão de 1,2 tonelada de CO₂.
+        </div>
+        
+        <div class="negativo">
+            <strong>Você prejudica quando:</strong> joga papel no lixo comum ou imprime documentos desnecessários. <strong>40% da madeira cortada no mundo vira papel descartável</strong>. No Brasil, perdemos <strong>1,3 milhão de hectares de floresta por ano</strong> — área maior que o estado de Alagoas.
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo prático:</strong> Uma árvore adulta absorve <strong>22 kg de CO₂ por ano</strong>. Se você reciclar 100 kg de papel por ano, é como preservar 3 árvores — o suficiente para neutralizar as emissões de um carro por 1 mês.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Árvores são renováveis, então não tem problema cortar.” <strong>Verdade:</strong> Uma árvore leva de 20 a 50 anos para crescer. Reciclar é 10 vezes mais rápido do que replantar.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://www.ibge.gov.br/" target="_blank">IBGE</a>, <a href="https://cempre.org.br/" target="_blank">CEMPRE</a></div>
+    </div>
+
+    <!-- ==================== AR ==================== -->
+    <div class="impacto">
+        <h2>Ar</h2>
+        <img src="https://static.dicionariodesimbolos.com.br/upload/42/e7/ar-11_xl.jpeg" alt="Pessoa andando de bicicleta em parque">
+        <p>O ar é essencial para a vida, mas está cada vez mais poluído por gases de efeito estufa, queimadas e emissões veiculares. A poluição do ar causa doenças respiratórias e acelera o aquecimento global.</p>
+        
+        <div class="positivo">
+            <strong>Você ajuda quando:</strong> usa transporte público, anda de bicicleta, recicla alumínio e evita queimar lixo. <strong>Reciclar 1 lata de alumínio economiza energia suficiente para uma TV ligada por 3 horas</strong> — e evita emissões equivalentes.
+        </div>
+        
+        <div class="negativo">
+            <strong>Você prejudica quando:</strong> dirige sozinho todos os dias ou queima resíduos. <strong>Um carro emite em média 4,6 toneladas de CO₂ por ano</strong>. Queimar 1 kg de lixo libera tanto CO₂ quanto 1 litro de gasolina.
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo real:</strong> Durante o rodízio de veículos em São Paulo, a cidade reduz <strong>1.000 toneladas de CO₂ por dia</strong> — equivalente a plantar 50.000 árvores.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Poluição do ar só afeta quem vive em grandes cidades.” <strong>Verdade:</strong> A poluição viaja centenas de quilômetros e já foi detectada até na Antártida.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://www.ipcc.ch/" target="_blank">IPCC</a>, <a href="https://www.who.int/" target="_blank">OMS</a></div>
+    </div>
+
+    <!-- ==================== SOLO ==================== -->
+    <div class="impacto">
+        <h2>Solo</h2>
+        <img src="https://sementessantafe.com.br/media/imagens/manejo-do-solo.jpg" alt="Compostagem em solo fértil">
+        <p>O solo é a base da produção de alimentos. Ele leva milhares de anos para se formar, mas pode ser destruído em poucos anos por contaminação, erosão e lixo inadequado.</p>
+        
+        <div class="positivo">
+            <strong>Você ajuda quando:</strong> faz compostagem, recicla óleo de cozinha e descarta pilhas em pontos corretos. <strong>1 litro de óleo reciclado evita a contaminação de 1 milhão de litros de água subterrânea</strong>.
+        </div>
+        
+        <div class="negativo">
+            <strong>Você prejudica quando:</strong> joga óleo na pia, pilhas no lixo comum ou eletrônicos no aterro. <strong>Uma única pilha AA contamina 20.000 litros de solo</strong> com metais pesados como mercúrio e cádmio.
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo prático:</strong> Em Campinas, uma cooperativa recicla <strong>10.000 litros de óleo por mês</strong>, evitando a contaminação de água que abasteceria 10 milhões de pessoas por um dia.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Lixo orgânico é inofensivo.” <strong>Verdade:</strong> Em aterros, ele produz metano — um gás 30 vezes mais potente que o CO₂ no aquecimento global.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://www.unep.org/" target="_blank">ONU</a>, <a href="https://www.gov.br/mma/" target="_blank">MMA Brasil</a></div>
+    </div>
+
+    <!-- ==================== ÁGUA ==================== -->
+    <div class="impacto">
+        <h2>Água</h2>
+        <img src="https://media.istockphoto.com/id/2017196787/pt/foto/world-water-day-concept-with-world-in-clean-water-drop-on-and-fresh.jpg?s=612x612&w=0&k=20&c=JFGvBtanmXOvLwJ2H7E7xhSYrI0LIysiD5cIfXnoO9c=" alt="Água limpa em rio">
+        <p>A água doce é um recurso finito. Apenas 1% da água do planeta é potável, e estamos consumindo e poluindo esse recurso em ritmo acelerado.</p>
+        
+        <div class="positivo">
+            <strong>Você ajuda quando:</strong> toma banhos rápidos, reutiliza água da chuva e evita desperdício. <strong>Um banho de 5 minutos gasta 50 litros</strong> — o mesmo que uma pessoa no deserto usa em 3 dias.
+        </div>
+        
+        <div class="negativo">
+            <strong>Você prejudica quando:</strong> consome carne em excesso ou deixa a torneira aberta. <strong>Produzir 1 kg de carne bovina exige 15.000 litros de água</strong> — equivalente a 100 banhos de 10 minutos.
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo prático:</strong> Se 1 milhão de pessoas reduzirem o banho em 2 minutos, economizamos <strong>20 milhões de litros de água por dia</strong> — o suficiente para abastecer uma cidade como Campinas por 24 horas.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Água é barata, então não tem problema gastar.” <strong>Verdade:</strong> Tratar e bombear água consome energia e dinheiro público. Desperdício é desperdício de recursos.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://www.unwater.org/" target="_blank">UN Water</a>, <a href="https://www.verdadessustentaveis.com/sustentabilidade/" target="_blank">Verdades Sustentáveis</a></div>
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Recicla+ Campinas. Informação clara. Ação responsável.</p>
+</footer>
+
+<!-- 3. SCRIPT DO MENU (coloque antes do </body>, pode apagar qualquer outro script de menu que tenha) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.hamburger');
+    const menu = document.querySelector('nav ul');
+
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Fecha ao clicar em qualquer link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                btn.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>

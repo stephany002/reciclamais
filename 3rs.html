@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os 3R's | Recicla+</title>
+<meta name="description" content="Tudo sobre Reduzir, Reutilizar e Reciclar: explicações profundas, dados reais, exemplos práticos, mitos desvendados, 5 imagens e impacto ambiental.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter','Segoe UI',sans-serif;background:#f9fbfc;color:#2d3436;line-height:1.8;overflow-x:hidden;background-image:radial-gradient(circle at 10% 20%, rgba(39,174,96,0.03) 0%, transparent 20%),radial-gradient(circle at 90% 80%, rgba(46,204,113,0.03) 0%, transparent 20%);}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+header{background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);padding:18px 3%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(39,174,96,0.1);}
+.site-name{font-size:29px;font-weight:800;color:#27ae60;letter-spacing:-0.8px;background:linear-gradient(90deg,#27ae60,#2ecc71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+nav ul{display:flex;list-style:none;gap:32px;}
+nav ul li a{text-decoration:none;color:#555e66;font-weight:600;font-size:15px;transition:all 0.3s ease;position:relative;padding:6px 0;}
+nav ul li a:hover{color:#27ae60;}
+nav ul li a::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:linear-gradient(90deg,#27ae60,#2ecc71);transition:all 0.3s ease;transform:translateX(-50%);border-radius:1px;}
+nav ul li a:hover::after{width:100%;}
+
+.banner{
+    position:relative;
+    background:linear-gradient(135deg,#1a8b4f,#27ae60);
+    color:white;
+    padding:80px 3% 100px;
+    text-align:center;
+    overflow:hidden;
+}
+.banner h1{font-size:46px;font-weight:800;margin-bottom:16px;letter-spacing:-1px;}
+.banner p{font-size:22px;font-weight:500;max-width:900px;margin:0 auto;line-height:1.6;}
+.wave{position:absolute;bottom:0;left:0;width:100%;height:60px;background:#2ecc71;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:0.7;z-index:1;}
+.wave::before{content:'';position:absolute;top:-30px;left:0;width:100%;height:60px;background:#2ecc71;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:0.5;}
+
+main{padding:90px 3% 130px;max-width:1300px;margin:0 auto;position:relative;z-index:2;}
+.intro{font-size:19px;color:#3a4a4f;max-width:1100px;margin:0 auto 60px;text-align:center;line-height:1.9;}
+.impacto{margin:55px 0;background:white;padding:50px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,0.09);border-left:8px solid #27ae60;position:relative;overflow:hidden;}
+.impacto::before{content:'';position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,#27ae60,#2ecc71);}
+.impacto h2{font-size:30px;color:#1a8b4f;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.impacto img{width:100%;height:260px;object-fit:cover;border-radius:16px;margin:22px 0;}
+.impacto p, .impacto ul, .impacto li{font-size:17.5px;line-height:1.9;color:#2d3436;}
+.impacto ul{margin:24px 0;padding-left:28px;}
+.impacto li{margin:14px 0;}
+.positivo, .negativo, .example, .myth{padding:24px;border-radius:16px;margin:20px 0;font-size:17.5px;line-height:1.9;}
+.positivo{background:#e8f7f0;color:#27ae60;border-left:7px solid #27ae60;}
+.example{background:#f0fdf4;padding:22px;border-radius:16px;border-left:7px solid #27ae60;}
+.myth{background:#fff8f0;padding:22px;border-radius:16px;border-left:7px solid #f39c12;}
+.source{font-size:14px;color:#7f8c8d;margin-top:20px;text-align:right;}
+.source a{color:#27ae60;text-decoration:none;}
+footer{background:#1a8b4f;color:white;padding:45px 3%;text-align:center;font-size:15.5px;}
+@media (max-width:768px){
+    .banner{padding:60px 5% 90px;}
+    .banner h1{font-size:36px;}
+    .banner p{font-size:19px;}
+    .wave{height:40px;}
+    .wave::before{top:-20px;height:40px;}
+    .impacto{padding:40px;}
+}
+
+/* 2. CSS DO MENU HAMBÚRGUER (apague qualquer outro CSS de .hamburger que você tenha e cole só este bloco) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 8px;
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #27ae60;
+    border-radius: 2px;
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+.hamburger span::before,
+.hamburger span::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger span::before { top: -9px; }
+.hamburger span::after { top: 9px; }
+
+.hamburger.active span { background: transparent; }
+.hamburger.active span::before { transform: translateY(9px) rotate(45deg); }
+.hamburger.active span::after { transform: translateY(-9px) rotate(-45deg); }
+
+@media (max-width: 750px) {
+    .hamburger { 
+        display: block; 
+        margin-left: auto;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 90px 30px 50px;
+        gap: 36px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        border-radius: 0 0 20px 20px;
+        transform: translateY(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+    }
+
+    nav ul.open {
+        transform: translateY(0);
+    }
+
+    nav ul li a {
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- 1. HEADER (substitua o seu header inteiro por este) -->
+<header>
+    <div class="site-name">Recicla+</div>
+
+    <!-- BOTÃO HAMBÚRGUER -->
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">início</a></li>
+            <li><a href="3rs.html">3R's</a></li>
+            <li><a href="dicas.html">dicas</a></li>
+            <li><a href="impactos.html">impactos</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="banner">
+    <h1>Os 3R's</h1>
+    <p>Reduzir, Reutilizar e Reciclar são os três pilares fundamentais da sustentabilidade. Cada um deles tem um papel específico e juntos formam uma estratégia completa para reduzir o impacto ambiental, economizar recursos naturais, diminuir a poluição e criar um futuro mais limpo, equilibrado e viável para as próximas gerações.</p>
+    <div class="wave"></div>
+</section>
+
+<main>
+    <p class="intro">Os 3R's não são apenas um slogan ambiental — são uma hierarquia prática de ações que deve ser seguida na ordem certa. <strong>Primeiro, reduzimos</strong> o consumo desnecessário para evitar a geração de resíduos. <strong>Depois, reutilizamos</strong> o que já temos, dando nova vida a objetos e evitando a extração de novos recursos. <strong>Por último, reciclamos</strong> o que não pode ser evitado, transformando lixo em matéria-prima. Essa ordem é essencial: reduzir é 10 vezes mais eficaz do que reciclar. A seguir, cada conceito é explicado com profundidade, dados reais do Brasil e do mundo, exemplos práticos do dia a dia, mitos desvendados com argumentos científicos e imagens que ilustram o impacto real de cada ação.</p>
+
+    <!-- REDUZIR -->
+    <div class="impacto">
+        <h2>Reduzir</h2>
+        <img src="https://pointer.com.br/blog/wp-content/uploads/2021/02/AdobeStock_237199352-min-scaled.jpeg" alt="Pessoa usando sacola de pano em feira livre, com frutas frescas">
+        <p>Reduzir é o primeiro e mais poderoso passo dos 3R's. Significa consumir menos, evitar o desperdício e prevenir a geração de lixo antes mesmo que ele exista. É a base da sustentabilidade porque atua diretamente na raiz do problema: a extração excessiva de recursos naturais, a produção em massa de bens descartáveis e o esgotamento do planeta. Quando reduzimos, evitamos que materiais sejam extraídos da natureza, fabricados em fábricas, transportados por caminhões, usados por minutos e descartados em aterros — economizando energia, água, madeira, petróleo, emissões de CO₂ e dinheiro em toda a cadeia produtiva.</p>
+        
+        <p>No Brasil, uma família média gera <strong>1 kg de lixo por dia</strong>, sendo 40% orgânico e 30% reciclável. Reduzir o consumo de embalagens, energia e água é a forma mais eficaz de diminuir esse volume antes que ele se torne um problema.</p>
+
+        <div class="positivo">
+            <strong>Você ajuda o planeta quando:</strong>
+            <ul>
+                <li>Evita sacolas plásticas e usa sacolas de pano, carrinhos ou mochilas</li>
+                <li>Compra alimentos a granel (arroz, feijão, cereais) em vez de embalados</li>
+                <li>Desliga aparelhos em standby — eles consomem até <strong>15% da energia da casa</strong></li>
+                <li>Reduz o consumo de carne — um dia sem carne por semana evita <strong>8 kg de CO₂</strong></li>
+                <li>Leva caneca própria para o café ou trabalho</li>
+                <li>Imprime apenas o necessário e usa frente e verso</li>
+                <li>Escolhe produtos com menos embalagens (ex: sabão em barra, não em refil plástico)</li>
+                <li>Toma banhos de 5 minutos — economiza <strong>50 litros de água</strong></li>
+            </ul>
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo prático:</strong> Uma pessoa que troca sacolinhas plásticas por uma sacola de pano evita o descarte de <strong>1.200 sacolas por ano</strong>. Cada sacolinha é usada por apenas 20 minutos, mas leva <strong>450 anos para se decompor</strong>. Uma sacola de pano custa em média R$5 e dura anos, gerando economia e zero lixo.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Reduzir é caro e inconveniente.” <strong>Verdade:</strong> Reduzir é economia real. Você gasta menos com compras impulsivas, paga menos contas de luz, água e gás, gera menos lixo para a prefeitura recolher e evita multas por desperdício. É uma mudança de hábito que beneficia o bolso, a saúde e o planeta.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://www.unep.org/" target="_blank">Programa das Nações Unidas para o Meio Ambiente (UNEP)</a>, <a href="https://cempre.org.br/" target="_blank">CEMPRE</a></div>
+    </div>
+
+    <!-- REUTILIZAR -->
+    <div class="impacto">
+        <h2>Reutilizar</h2>
+        <img src="https://www.plasticinsights.com.br/wp-content/uploads/2020/02/iStock-960610990.jpg" alt="Potes de vidro sendo usados como organizadores de cozinha, com grãos e temperos">
+        <p>Reutilizar é o segundo passo e consiste em dar nova função a objetos antes de descartá-los. É um ato de criatividade, economia circular e respeito ao meio ambiente. Ao reutilizar, evitamos a extração de novos recursos (minérios, petróleo, madeira), reduzimos a energia usada na fabricação de produtos e diminuímos drasticamente a quantidade de lixo enviada aos aterros sanitários. É uma prática ancestral que hoje é valorizada como inteligência ambiental e design sustentável.</p>
+        
+        <p>No Brasil, <strong>60% do lixo poderia ser reutilizado ou reciclado</strong>, mas acaba em aterros por falta de hábito. Reutilizar é mais simples do que parece e pode ser aplicado em casa, escola e trabalho.</p>
+
+        <div class="positivo">
+            <strong>Você ajuda o planeta quando:</strong>
+            <ul>
+                <li>Doa roupas, brinquedos e móveis em bom estado para ONGs ou brechós</li>
+                <li>Transforma potes de vidro em organizadores, vasos, copos ou luminárias</li>
+                <li>Usa garrafas PET como regadores, suportes para plantas ou brinquedos</li>
+                <li>Conserta eletrodomésticos, sapatos e roupas em vez de jogar fora</li>
+                <li>Usa fraldas de pano laváveis — evita <strong>1 tonelada de lixo por criança</strong></li>
+                <li>Transforma caixotes de feira em estantes, nichos ou horta vertical</li>
+                <li>Reaproveita água da chuva para lavar quintal, carro ou descarga</li>
+                <li>Usa papel usado como rascunho ou embrulho de presente</li>
+                <li>Transforma camisetas velhas em panos de chão, ecobags ou tapetes</li>
+            </ul>
+        </div>
+        
+        <div class="example">
+            <strong>Exemplo prático:</strong> Uma camiseta velha pode ser cortada em tiras e trançada para virar um tapete. <strong>1 kg de roupa doada evita a emissão de 3 kg de CO₂</strong> — o equivalente a uma viagem de carro de 15 km. Em Campinas, a ONG <strong>Recicla Ação</strong> recebe doações e transforma 2 toneladas de roupas por mês.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Reutilizar é coisa de quem não tem condições.” <strong>Verdade:</strong> Reutilizar é uma prática adotada por pessoas conscientes em todo o mundo, incluindo empresas como a IKEA e a Patagonia. É economia, criatividade e uma forma de reduzir o impacto ambiental sem abrir mão do conforto ou estilo.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://ellenmacarthurfoundation.org/" target="_blank">Ellen MacArthur Foundation</a>, <a href="https://www.gov.br/mma/" target="_blank">MMA Brasil</a></div>
+    </div>
+
+    <!-- RECICLAR -->
+    <div class="impacto">
+        <h2>Reciclar</h2>
+        <img src="https://s2-umsoplaneta.glbimg.com/awOIb-RgFr5uHPlCzZEGfOA0Adc=/0x0:2132x1406/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_7d5b9b5029304d27b7ef8a7f28b4d70f/internal_photos/bs/2021/1/V/AsoMgUT3iX5LB5QVDD7g/gettyimages-565878653.jpg" alt="Lixeiras coloridas para coleta seletiva: azul, amarelo, vermelho, verde">
+        <p>Reciclar é o terceiro e último passo dos 3R's. Consiste em transformar resíduos em nova matéria-prima por meio de processos industriais controlados. Só funciona com a separação correta, lavagem das embalagens e entrega nos pontos de coleta. Embora seja importante, a reciclagem é menos eficaz que reduzir e reutilizar, pois ainda consome energia, água e transporte. No Brasil, apenas <strong>13% do lixo é reciclado</strong> — por isso, a ordem dos 3R's é fundamental: reduzir > reutilizar > reciclar.</p>
+        
+        <p>Reciclar evita aterros, economiza recursos e reduz emissões. Mas depende de você: <strong>lixo sujo ou mal separado vira rejeito</strong>.</p>
+
+        <div class="positivo">
+            <strong>Você ajuda o planeta quando:</strong>
+            <ul>
+                <li>Separa o lixo em casa usando lixeiras coloridas</li>
+                <li>Lava embalagens com água do enxágue da louça</li>
+                <li>Amassa latas de alumínio para ocupar menos espaço</li>
+                <li>Entrega óleo de cozinha usado em pontos de coleta (1L contamina 1 milhão de litros de água)</li>
+                <li>Descarta eletrônicos em locais especializados (pilhas, celulares)</li>
+                <li>Participa de cooperativas de catadores — elas geram renda e reciclam 90% do que coletam</li>
+            </ul>
+        </div>
+        
+        <div class="example">
+            <strong>Passo a passo para reciclar alumínio:</strong> 
+            1) Lave a lata com água do enxágue → 
+            2) Amasse com o pé → 
+            3) Coloque na lixeira amarela → 
+            4) Em <strong>60 dias</strong>, ela vira uma nova lata. 
+            <strong>Reciclar 1 lata economiza energia suficiente para uma TV ligada por 3 horas</strong>.
+        </div>
+        
+        <div class="myth">
+            <strong>Mito:</strong> “Reciclagem resolve o problema do lixo.” <strong>Verdade:</strong> Apenas <strong>9% do plástico produzido no mundo foi reciclado</strong>. Reduzir o consumo é 10 vezes mais eficaz. A reciclagem é o último recurso, não a solução principal.
+        </div>
+        
+        <div class="source">Fonte: <a href="https://cempre.org.br/" target="_blank">CEMPRE</a>, <a href="https://www.unep.org/" target="_blank">UNEP</a>, <a href="https://www.ibge.gov.br/" target="_blank">IBGE</a></div>
+    </div>
+
+    <!-- COMO RECICLAR CORRETAMENTE -->
+    <div class="impacto">
+        <h2>Como Reciclar Corretamente</h2>
+        <img src="https://www.mundoisopor.com.br/wp-content/uploads/2019/01/ee68a9df1200997b07be8fb0bbdb9f29.jpg"Lixeiras coloridas em fila: azul, amarelo, vermelho, verde, com placas explicativas">
+        <p>A reciclagem só funciona se o material chegar limpo, seco e separado à indústria. No Brasil, usamos as cores oficiais da coleta seletiva. Conheça cada uma e evite erros comuns:</p>
+        <ul>
+            <li><strong>Azul:</strong> Papel e papelão (jornais, caixas, cartolina, papel sulfite). <em>Não coloque papel higiênico ou guardanapo.</em></li>
+            <li><strong>Amarelo:</strong> Metais (latas de refrigerante, tampas, arames, panelas velhas). <em>Amassar latas ajuda no transporte.</em></li>
+            <li><strong>Vermelho:</strong> Plásticos (garrafas PET, embalagens de shampoo, sacos plásticos limpos). <em>Lave e amasse.</em></li>
+            <li><strong>Verde:</strong> Vidro (garrafas, potes de conserva). <em>Não coloque lâmpadas, espelhos ou vidros de carro.</em></li>
+            <li><strong>Preto ou cinza:</strong> Não reciclável (papel higiênico, fraldas, guardanapos, adesivos).</li>
+        </ul>
+        <div class="example"><strong>Dica prática:</strong> Lave as embalagens com a água do último enxágue da louça. Assim, você economiza água, evita mau cheiro e não contamina o lote de reciclagem.</div>
+    </div>
+
+    <!-- IMPACTO DA RECICLAGEM -->
+    <div class="impacto">
+        <h2>O Impacto Real da Reciclagem</h2>
+        <img src="https://setorreciclagem.com.br/wp-content/uploads/2013/08/Papel_reciclagem_apara.jpg" alt="Fábrica de reciclagem de papel, com rolos gigantes de papel reciclado">
+        <p>Quando reciclamos corretamente, economizamos recursos naturais, reduzimos emissões de gases de efeito estufa e evitamos o esgotamento de aterros. Veja os números impressionantes:</p>
+        <ul>
+            <li><strong>Papel:</strong> Reciclar 1 tonelada salva <strong>17 árvores adultas</strong>, 7.000 litros de água e evita <strong>1,2 tonelada de CO₂</strong></li>
+            <li><strong>Alumínio:</strong> Reciclar usa <strong>95% menos energia</strong> do que produzir do zero. 1 lata reciclada = 3h de TV</li>
+            <li><strong>Vidro:</strong> É <strong>100% reciclável</strong> e pode ser reprocessado infinitamente sem perder qualidade</li>
+            <li><strong>Plástico PET:</strong> 1 garrafa reciclada gera energia para uma lâmpada acesa por <strong>6 horas</strong></li>
+            <li><strong>Óleo de cozinha:</strong> 1 litro reciclado evita a contaminação de <strong>1 milhão de litros de água</strong></li>
+        </ul>
+        <div class="example"><strong>Exemplo real:</strong> Uma família que recicla 10 kg de papel por mês salva <strong>1 árvore a cada 3 meses</strong>. Em 1 ano, isso equivale a plantar 4 árvores — sem esforço.</div>
+    </div>
+
+</main>
+
+<footer>
+    <p>&copy; 2025 Recicla+ Campinas. Os 3R's não são opção — são necessidade. Comece hoje.</p>
+</footer>
+
+<!-- 3. SCRIPT DO MENU (coloque antes do </body>, pode apagar qualquer outro script de menu que tenha) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.hamburger');
+    const menu = document.querySelector('nav ul');
+
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Fecha ao clicar em qualquer link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                btn.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>

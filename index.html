@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recicla+ | Sustentabilidade em Campinas</title>
+<!-- SEO & Open Graph -->
+<meta name="description" content="Recicla+ Campinas: encontre pontos de coleta, calcule sua pegada ecológica e participe de campanhas de reciclagem.">
+<meta property="og:title" content="Recicla+ | Sustentabilidade em Campinas">
+<meta property="og:description" content="Pontos de coleta, calculadora ecológica e campanhas de reciclagem em Campinas.">
+<meta property="og:image" content="https://reciclaplus-campinas.netlify.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://reciclaplus-campinas.netlify.app">
+<meta property="og:type" content="website">
+<style>
+/* === RESET E TIPOGRAFIA === */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f9fbfc;
+    color: #2d3436;
+    line-height: 1.7;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(39, 174, 96, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(46, 204, 113, 0.03) 0%, transparent 20%);
+}
+/* === SR-ONLY PARA ACESSIBILIDADE === */
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0);
+    white-space: nowrap; border: 0;
+}
+/* === HEADER (GLASSMORPHISM) === */
+header {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 18px 3%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(39, 174, 96, 0.1);
+}
+.site-name {
+    font-size: 29px;
+    font-weight: 800;
+    color: #27ae60;
+    letter-spacing: -0.8px;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+nav ul li a {
+    text-decoration: none;
+    color: #555e66;
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 6px 0;
+}
+nav ul li a:hover {
+    color: #27ae60;
+}
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 1px;
+}
+nav ul li a:hover::after { width: 100%; }
+
+/* === SEÇÃO 1: INTRODUÇÃO DO SITE === */
+.intro-site {
+    padding: 100px 3% 80px;
+    background: linear-gradient(135deg, #1a8b4f 0%, #27ae60 50%, #2ecc71 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid #1a8b4f;
+}
+.intro-site::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0,10 Q50,0 100,10 L100,20 L0,20 Z" fill="rgba(255,255,255,0.12)"/></svg>') bottom/100% 80px repeat-x;
+    pointer-events: none;
+    animation: wave 20s linear infinite;
+}
+@keyframes wave { 0% { background-position-x: 0; } 100% { background-position-x: 100%; } }
+.intro-site-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+.intro-site-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.intro-site-content p {
+    font-size: 19px;
+    max-width: 800px;
+    margin: 0 auto 22px;
+    opacity: 0.96;
+    line-height: 1.7;
+}
+.intro-site-content p:last-child {
+    font-style: italic;
+    opacity: 0.92;
+    font-size: 17.5px;
+    color: #d0f7e2;
+}
+
+/* === SOBRE O PROJETO === */
+.project-intro {
+    padding: 90px 3% 70px;
+    background: #ffffff;
+    text-align: center;
+    margin-bottom: 80px;
+    border-radius: 20px;
+    margin-left: 3%;
+    margin-right: 3%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.project-intro-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.project-intro-content h2 {
+    font-size: 35px;
+    color: #1a8b4f;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+.project-intro-content p {
+    font-size: 17.5px;
+    max-width: 900px;
+    margin: 0 auto 20px;
+    color: #3a4a4f;
+}
+
+/* === SUSTENTABILIDADE === */
+.intro-sustentabilidade {
+    padding: 90px 3% 70px;
+    background: #ffffff;
+    text-align: center;
+    margin-bottom: 110px;
+    border-radius: 20px;
+    margin-left: 3%;
+    margin-right: 3%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+.intro-sustentabilidade-content h2 {
+    font-size: 33px;
+    color: #1a8b4f;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+.intro-sustentabilidade-content p {
+    font-size: 17.5px;
+    max-width: 900px;
+    margin: 0 auto 22px;
+    color: #3a4a4f;
+}
+.highlight-box {
+    background: linear-gradient(135deg, #e8f7f0 0%, #f1fdf7 100%);
+    padding: 35px;
+    border-radius: 18px;
+    margin: 40px auto;
+    max-width: 950px;
+    border: 1px solid #c0e8d5;
+    box-shadow: 0 8px 25px rgba(39,174,96,0.1);
+}
+.highlight-box h3 {
+    font-size: 25px;
+    color: #1a8b4f;
+    margin-bottom: 16px;
+}
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+.stat-item {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid #d0e6dc;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(39,174,96,0.15);
+}
+.stat-item strong {
+    font-size: 32px;
+    display: block;
+    color: #1a8b4f;
+    font-weight: 800;
+}
+.stat-item span {
+    font-size: 14.5px;
+    color: #5f6a72;
+    font-weight: 500;
+}
+
+/* === CARBON INTRO & SECTION === */
+.carbon-intro, .map-intro {
+    padding: 0 3%;
+    max-width: 1600px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+.carbon-intro h2, .map-intro h2 {
+    font-size: 33px;
+    color: #1a8b4f;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.carbon-intro p, .map-intro p {
+    font-size: 18px;
+    max-width: 1000px;
+    margin: 0 auto;
+    color: #3a4a4f;
+    line-height: 1.8;
+}
+.carbon-section {
+    padding: 80px 3%;
+    max-width: 1600px;
+    margin: 0 auto 110px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+.carbon-section form {
+    display: grid;
+    gap: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+.carbon-section input {
+    padding: 15px;
+    border: 2px solid #cfd9e0;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+.carbon-section input:focus {
+    border-color: #27ae60;
+    box-shadow: 0 0 0 4px rgba(39,174,96,0.18);
+}
+.carbon-section button {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 16px;
+}
+.carbon-section button:hover {
+    background: linear-gradient(135deg, #219653, #27ae60);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(39,174,96,0.25);
+}
+#result {
+    margin-top: 28px;
+    padding: 20px;
+    background: linear-gradient(135deg, #d8f3e6, #e8fdf2);
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    color: #1a8b4f;
+    border-left: 6px solid #27ae60;
+    line-height: 1.7;
+    box-shadow: 0 4px 15px rgba(39,174,96,0.1);
+}
+#copyResult {
+    margin-top: 12px;
+    font-size: 14px;
+    padding: 10px 16px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+}
+
+/* Tooltip */
+.tooltip {
+    position: relative;
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 14px;
+    color: #27ae60;
+    cursor: help;
+}
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 220px;
+    background-color: #1a8b4f;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    padding: 8px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -110px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 13px;
+    font-weight: normal;
+}
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* === MAPA + BUSCAS === */
+.main-section {
+    padding: 0 3%;
+    margin: 0 auto 110px;
+    max-width: 1600px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: stretch;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.map-container {
+    flex: 1.7;
+    min-width: 350px;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    position: relative;
+}
+#map {
+    height: 620px;
+    width: 100%;
+    border-radius: 16px;
+    border: 2px solid #27ae60;
+    box-shadow: inset 0 0 15px rgba(39,174,96,0.12);
+}
+#map.loading::before {
+    content: "Carregando mapa...";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    z-index: 999;
+    font-weight: 600;
+    color: #27ae60;
+    font-size: 17px;
+}
+#map.loading::after {
+    content: "";
+    width: 40px; height: 40px;
+    border: 5px solid #27ae60;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.search-container {
+    flex: 1;
+    min-width: 320px;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+.search-box {
+    background: white;
+    padding: 34px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    border-left: 6px solid #27ae60;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.search-box h3 {
+    margin-bottom: 18px;
+    color: #1a8b4f;
+    font-size: 20px;
+    font-weight: 700;
+}
+.search-box label {
+    display: block;
+    margin: 16px 0 8px;
+    font-weight: 600;
+    color: #2d3436;
+}
+.search-box input {
+    width: 100%;
+    padding: 14px 17px;
+    border: 2px solid #cfd9e0;
+    border-radius: 10px;
+    font-size: 15.5px;
+    transition: all 0.3s ease;
+}
+.search-box input:focus {
+    outline: none;
+    border-color: #27ae60;
+    box-shadow: 0 0 0 4px rgba(39,174,96,0.18);
+}
+.search-box button {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    font-size: 15.5px;
+}
+.search-box button:hover {
+    background: linear-gradient(135deg, #219653, #27ae60);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(39,174,96,0.25);
+}
+.search-box button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+.search-box button[data-color="blue"] { 
+    background: linear-gradient(135deg, #2980b9, #3498db); 
+}
+.search-box button[data-color="blue"]:hover { 
+    background: linear-gradient(135deg, #2471a3, #2980b9); 
+}
+.search-box button[data-color="red"] { 
+    background: linear-gradient(135deg, #c0392b, #e74c3c); 
+}
+.search-box button[data-color="red"]:hover { 
+    background: linear-gradient(135deg, #a93226, #c0392b); 
+}
+.spinner {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid #fff;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+#cepStatus, #campanhaResultados {
+    margin-top: 18px;
+    font-size: 14.8px;
+    color: #4a555c;
+    line-height: 1.7;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 420px;
+}
+#campanhaResultados > div > div {
+    background: linear-gradient(135deg, #e8f7f0, #f5fdf9);
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 5px solid #27ae60;
+    transition: all 0.3s ease;
+    margin-bottom: 14px;
+}
+#campanhaResultados > div > div:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 18px rgba(39,174,96,0.12);
+}
+
+/* === 3R'S SECTION === */
+.threers-section {
+    padding: 90px 3%;
+    max-width: 1600px;
+    margin: 0 auto 110px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+    text-align: center;
+}
+.threers-section h2 {
+    font-size: 33px;
+    color: #1a8b4f;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.threers-section p {
+    font-size: 18px;
+    max-width: 1000px;
+    margin: 0 auto 32px;
+    color: #3a4a4f;
+    line-height: 1.8;
+}
+.threers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 45px;
+}
+.threers-card {
+    background: linear-gradient(135deg, #e8f7f0 0%, #f5fdf9 100%);
+    padding: 32px;
+    border-radius: 18px;
+    border-left: 7px solid #27ae60;
+    text-align: left;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+.threers-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(39,174,96,0.15);
+}
+.threers-card h3 {
+    font-size: 25px;
+    color: #1a8b4f;
+    margin-bottom: 14px;
+}
+.threers-card p {
+    font-size: 16.5px;
+    color: #3a4a4f;
+    margin: 0;
+}
+.threers-links {
+    margin-top: 45px;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+.threers-links a {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(39,174,96,0.2);
+}
+.threers-links a:hover {
+    background: linear-gradient(135deg, #219653, #27ae60);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(39,174,96,0.3);
+}
+
+/* === CLUSTER MARKERS === */
+.marker-cluster-campaigns { background-color: rgba(231, 76, 60, 0.75) !important; border-radius: 50%; }
+.marker-cluster-campaigns div { background-color: rgba(192, 57, 43, 0.8) !important; color: white !important; border-radius: 50%; }
+.marker-cluster-points { background-color: rgba(39, 174, 96, 0.75) !important; border-radius: 50%; }
+.marker-cluster-points div { background-color: rgba(30, 140, 80, 0.8) !important; color: white !important; border-radius: 50%; }
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 992px) {
+    .main-section {
+        flex-direction: column;
+        padding: 0 3%;
+        gap: 45px;
+    }
+    .map-container { order: -1; flex: 1; }
+    .search-container { max-width: none; }
+    #map { height: 500px; }
+}
+@media (max-width: 768px) {
+    .intro-site-content h1 { font-size: 38px; }
+    .intro-site-content p { font-size: 17.5px; }
+    .intro-sustentabilidade-content h2, .carbon-intro h2, .map-intro h2, .threers-section h2 { font-size: 29px; }
+    nav ul { flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .stat-grid { grid-template-columns: 1fr; }
+    #map { height: 420px; }
+    .search-box { padding: 28px; }
+}
+
+/* 2. CSS DO MENU HAMBÚRGUER (apague qualquer outro CSS de .hamburger que você tenha e cole só este bloco) */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 8px;
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #27ae60;
+    border-radius: 2px;
+    transition: all 0.35s ease;
+    position: relative;
+}
+
+.hamburger span::before,
+.hamburger span::after {    
+    content: '';
+    position: absolute;
+    left: 0;
+}
+
+.hamburger span::before { top: -9px; }
+.hamburger span::after { top: 9px; }
+
+.hamburger.active span { background: transparent; }
+.hamburger.active span::before { transform: translateY(9px) rotate(45deg); }
+.hamburger.active span::after { transform: translateY(-9px) rotate(-45deg); }
+
+@media (max-width: 750px) {
+    .hamburger { 
+        display: block; 
+        margin-left: auto;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 90px 30px 50px;
+        gap: 36px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+        border-radius: 0 0 20px 20px;
+        transform: translateY(-100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+    }
+
+    nav ul.open {
+        transform: translateY(0);
+    }
+
+    nav ul li a {
+        font-size: 20px;
+        font-weight: 600;
+    }
+}
+
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<!-- === HEADER === -->
+<!-- 1. HEADER (substitua o seu header inteiro por este) -->
+<header>
+    <div class="site-name">Recicla+</div>
+
+    <!-- BOTÃO HAMBÚRGUER -->
+    <button class="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span>
+    </button>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">início</a></li>
+            <li><a href="3rs.html">3R's</a></li>
+            <li><a href="dicas.html">dicas</a></li>
+            <li><a href="impactos.html">impactos</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- === SEÇÃO 1: INTRODUÇÃO DO SITE === -->
+<section class="intro-site">
+    <div class="intro-site-content">
+        <h1>Bem-vindo ao Recicla+</h1>
+        <p>Sua plataforma completa para reciclagem e sustentabilidade em Campinas.</p>
+        <p>Descubra seu impacto, encontre pontos de coleta e aprenda a viver de forma mais sustentável.</p>
+        <p>Juntos, transformamos resíduos em recursos.</p>
+    </div>
+</section>
+
+<!-- === SOBRE O PROJETO === -->
+<section class="project-intro">
+    <div class="project-intro-content">
+        <h2>Sobre o Projeto Recicla+</h2>
+        <p>O projeto Recicla+ foi criado para promover a reciclagem no Brasil, com foco em aumentar a taxa de reaproveitamento de resíduos, atualmente em apenas <strong>4%</strong>. A iniciativa busca incentivar os <strong>3 R’s — Reduzir, Reutilizar e Reciclar</strong> — por meio de conscientização, acesso facilitado a pontos de coleta e estímulo a práticas sustentáveis.</p>
+        <p>Com um mapa interativo, informações sobre descarte correto e notificações de campanhas locais, o Recicla+ visa reduzir o impacto ambiental e combater a perda de <strong>R$14 bilhões anuais</strong> causada pela baixa reciclagem no país. A plataforma é voltada para cidadãos e empresas, oferecendo ferramentas práticas para transformar resíduos em recursos e construir um futuro mais sustentável.</p>
+    </div>
+</section>
+
+<!-- === SEÇÃO 2: SUSTENTABILIDADE === -->
+<section class="intro-sustentabilidade">
+    <div class="intro-sustentabilidade-content">
+        <h2>O que é Sustentabilidade?</h2>
+        <p>Sustentabilidade é o equilíbrio entre o uso dos recursos naturais e a preservação do planeta para as futuras gerações. No Brasil, o conceito ganha urgência: produzimos <strong>80 milhões de toneladas de lixo por ano</strong> (ABRELPE), mas apenas <strong>4% é reciclado</strong> (CEMPRE). Isso significa que <strong>96% dos materiais recicláveis vão para aterros ou lixões</strong>, poluindo solo, rios e oceanos.</p>
+        <p>Além do impacto ambiental, há um custo econômico altíssimo: o Brasil perde <strong>R$14 bilhões anuais</strong> (IPEA) por não reciclar. Esse valor poderia ser reinvestido em educação, saúde e infraestrutura. A reciclagem gera empregos (1 catador = 7 empregos indiretos), reduz emissões de CO₂ e economiza energia: reciclar alumínio gasta <strong>95% menos energia</strong> que produzi-lo do minério.</p>
+        <p>A sustentabilidade não é luxo — é necessidade. Pequenas ações, como separar o lixo, evitar plásticos descartáveis e reutilizar objetos, multiplicam impacto quando adotadas em massa.</p>
+       
+        <div class="highlight-box">
+            <h3>Por que agir agora?</h3>
+            <p>Se continuarmos no ritmo atual, em 2050 teremos <strong>mais plástico que peixes nos oceanos</strong>. Mas com mudanças simples — como reciclar, economizar energia e reduzir o consumo de carne — podemos reverter esse cenário. O Recicla+ existe para facilitar essa transição.</p>
+           
+            <div class="stat-grid">
+                <div class="stat-item"><strong>4%</strong><span>de reciclagem no Brasil</span></div>
+                <div class="stat-item"><strong>R$14 bi</strong><span>perdidos por ano</span></div>
+                <div class="stat-item"><strong>80 mi</strong><span>toneladas de lixo/ano</span></div>
+                <div class="stat-item"><strong>Você</strong><span>pode mudar isso</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- === INTRODUÇÃO À PEGADA ECOLÓGICA === -->
+<div class="carbon-intro">
+    <h2>Descubra Seu Impacto no Planeta</h2>
+    <p>A <strong>pegada ecológica</strong> mede quantos recursos naturais você consome para manter seu estilo de vida. Ela é calculada em <strong>hectares globais por ano</strong> e compara seu consumo com a capacidade de regeneração da Terra.</p>
+    <p>No Brasil, a média é de <strong>2,8 hectares por pessoa</strong>. Mas a Terra só oferece <strong>1,7 hectare por habitante</strong>. Isso significa que, se todos vivessem como o brasileiro médio, precisaríamos de <strong>1,6 planeta Terra</strong>. Em países ricos, esse número chega a 5 ou 6 planetas.</p>
+    <p>Antes de mudar o mundo, entenda <strong>o quanto você já impacta</strong>. A calculadora abaixo estima sua pegada com base em alimentação, transporte, energia e lixo. Depois, veja como pequenas mudanças — como reduzir carne, usar transporte público ou reciclar — podem reduzir seu impacto em até <strong>30%</strong>.</p>
+</div>
+
+<!-- === CALCULADORA DE PEGADA ECOLÓGICA === -->
+<section class="carbon-section">
+    <form id="carbon-form" onsubmit="event.preventDefault(); calculateEcologicalFootprint();">
+        <label for="meat">
+            Refeições com carne por semana (0 a 7):
+            <span class="tooltip">Info<span class="tooltiptext">Carne bovina tem alta pegada de carbono devido à pecuária.</span></span>
+        </label>
+        <input type="number" id="meat" min="0" max="7" value="3" required>
+
+        <label for="waste">
+            Kg de lixo produzido por semana (por pessoa):
+            <span class="tooltip">Info<span class="tooltiptext">Inclua apenas lixo não reciclável. Reciclar reduz isso!</span></span>
+        </label>
+        <input type="number" id="waste" min="0" step="0.5" value="5" required>
+
+        <label for="km">
+            Km percorridos de carro por semana:
+            <span class="tooltip">Info<span class="tooltiptext">Carros emitem CO₂. Use transporte público ou bike!</span></span>
+        </label>
+        <input type="number" id="km" min="0" value="100" required>
+
+        <label for="energy">
+            Consumo mensal de energia (kWh):
+            <span class="tooltip">Info<span class="tooltiptext">Lâmpadas LED e desligar aparelhos economizam muito.</span></span>
+        </label>
+        <input type="number" id="energy" min="0" value="150" required>
+
+        <button type="submit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/>
+                <path d="M12 6v6l4 2"/>
+            </svg>
+            Calcular Minha Pegada
+        </button>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+    <button id="copyResult" onclick="copiarResultado()">Copiar Resultado</button>
+</section>
+
+<!-- === INTRODUÇÃO AO MAPA === -->
+<div class="map-intro">
+    <h2>Um Método Prático de Ajudar: Pontos de Coleta</h2>
+    <p>Um dos maiores obstáculos à reciclagem é <strong>não saber onde descartar</strong>. Em Campinas, existem <strong>21 pontos de coleta seletiva</strong> oficiais, mas muitos cidadãos não os conhecem. O Recicla+ resolve isso com um <strong>mapa interativo</strong>: digite seu CEP ou bairro e encontre o ponto mais próximo, com horário, materiais aceitos e instruções.</p>
+    <p>Reciclar corretamente evita que materiais valiosos virem lixo. Papel, plástico, vidro, metal e óleo de cozinha podem ser reaproveitados. Eletrônicos e pilhas exigem descarte especial para evitar contaminação por metais pesados.</p>
+</div>
+
+<!-- === SEÇÃO MAPA + BUSCAS === -->
+<section class="main-section">
+    <div class="map-container">
+        <div id="map" class="loading"></div>
+    </div>
+    <div class="search-container">
+        <div class="search-box">
+            <h3>Encontre Pontos de Coleta</h3>
+            <label for="cepInput">Digite seu CEP:</label>
+            <input type="text" id="cepInput" placeholder="Ex: 13083-000" maxlength="9" oninput="formatarCEP(this)" onkeydown="if(event.key === 'Enter') buscarCep();">
+            <small>Formato: 00000-000</small>
+            <button type="button" onclick="buscarCep()" id="btnCep">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                Buscar
+            </button>
+            <button type="button" onclick="usarLocalizacao()" data-color="blue" id="btnGeo">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                Usar Minha Localização
+            </button>
+            <small style="display:block;margin-top:8px;color:#e74c3c;font-size:13px;">
+                Usamos sua localização apenas para mostrar pontos próximos. Nada é armazenado.
+            </small>
+            <div id="cepStatus" role="status" aria-live="polite"></div>
+        </div>
+        <div class="search-box">
+            <h3>Campanhas no Seu Bairro</h3>
+            <label for="bairroInput">Digite seu bairro:</label>
+            <input type="text" id="bairroInput" placeholder="Ex: Taquaral" onkeydown="if(event.key === 'Enter') buscarCampanha();">
+            <button type="button" onclick="buscarCampanha()" id="btnCampanha">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                Buscar
+            </button>
+            <button type="button" onclick="limparMapa()" data-color="red" id="btnLimpar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+                Limpar Mapa
+            </button>
+            <div id="campanhaResultados" role="region" aria-live="polite"></div>
+        </div>
+    </div>
+</section>
+
+<!-- === SEÇÃO 3R'S + DICAS === -->
+<section class="threers-section">
+    <h2>Reduza, Reutilize, Recicle: Os 3R's da Sustentabilidade</h2>
+    <p>Os 3R’s são a base de um estilo de vida sustentável. O Recicla+ os incentiva com informações, recompensas e acesso fácil a pontos de coleta.</p>
+   
+    <div class="threers-grid">
+        <div class="threers-card">
+            <h3>Reduzir</h3>
+            <p>Compre apenas o necessário, evite embalagens desnecessárias e opte por produtos duráveis. Menos consumo = menos lixo. Ex: use sacola reutilizável, evite copos descartáveis.</p>
+        </div>
+        <div class="threers-card">
+            <h3>Reutilizar</h3>
+            <p>Dê nova vida a objetos: use garrafas como vasos, doe roupas, transforme móveis. Reutilizar evita o descarte precoce e economiza recursos.</p>
+        </div>
+        <div class="threers-card">
+            <h3>Reciclar</h3>
+            <p>Separe corretamente e leve aos pontos de coleta. Materiais reciclados viram novos produtos, economizando recursos naturais. No Recicla+, você ganha pontos por isso!</p>
+        </div>
+    </div>
+    <div class="threers-links">
+        <a href="3rs.html">Saiba Mais sobre os 3R's</a>
+        <a href="dicas.html">Dicas Práticas para o Dia a Dia</a>
+    </div>
+</section>
+
+<div class="source" style="text-align:right;font-size:14px;color:#7f8c8d;margin:40px 3%;">
+    Fontes:
+    <a href="https://cempre.org.br/" target="_blank">CEMPRE</a>,
+    <a href="https://www.abrelpe.org.br/" target="_blank">ABRELPE</a>,
+    <a href="https://www.ipea.gov.br/" target="_blank">IPEA</a>,
+    <a href="https://abal.org.br/" target="_blank">ABAL</a>,
+    <a href="https://www.footprintnetwork.org/" target="_blank">Global Footprint Network</a>,
+    <a href="https://www.unep.org/" target="_blank">ONU Meio Ambiente</a>,
+    <a href="https://portal.campinas.sp.gov.br/" target="_blank">Prefeitura de Campinas</a>
+</div>
+
+<!-- === SCRIPTS === -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+// === VARIÁVEIS GLOBAIS ===
+var map, marker, userCircle;
+var markers = L.markerClusterGroup({
+    iconCreateFunction: function(cluster) {
+        return L.divIcon({
+            html: '<div><span>' + cluster.getChildCount() + '</span></div>',
+            className: 'marker-cluster marker-cluster-points',
+            iconSize: L.point(40, 40)
+        });
+    }
+});
+var campaignMarkers = L.markerClusterGroup({
+    iconCreateFunction: function(cluster) {
+        return L.divIcon({
+            html: '<div><span>' + cluster.getChildCount() + '</span></div>',
+            className: 'marker-cluster marker-cluster-campaigns',
+            iconSize: L.point(40, 40)
+        });
+    }
+});
+var redIcon = new L.Icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41]
+});
+const geocodeCache = new Map();
+let debounceTimeout;
+
+// === MÁSCARA DE CEP ===
+function formatarCEP(input) {
+    let cep = input.value.replace(/\D/g, '');
+    if (cep.length > 5) cep = cep.slice(0,5) + '-' + cep.slice(5,8);
+    input.value = cep;
+}
+
+// === LOADING NOS BOTÕES ===
+function setButtonLoading(btn, loading) {
+    if (loading) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spinner"></span> ${btn.dataset.loading || 'Carregando...'}`;
+    } else {
+        btn.disabled = false;
+        btn.innerHTML = btn.dataset.original;
+    }
+}
+
+// === COPIAR RESULTADO ===
+function copiarResultado() {
+    const text = document.getElementById('result').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyResult');
+        const original = btn.innerText;
+        btn.innerText = 'Copiado!';
+        setTimeout(() => btn.innerText = original, 2000);
+    });
+}
+
+// === ÍCONE DO USUÁRIO ===
+const userIcon = L.divIcon({
+    className: 'user-marker',
+    html: '<div style="background:#27ae60;color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,0.2);">Person</div>',
+    iconSize: [36, 36],
+    iconAnchor: [18, 36]
+});
+
+// === INICIALIZAÇÃO DO MAPA ===
+function initMap() {
+    const mapEl = document.getElementById('map');
+    mapEl.classList.add('loading');
+    map = L.map('map').setView([-22.9099, -47.0626], 12);
+    const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
+    }).addTo(map);
+    tileLayer.once('load', () => mapEl.classList.remove('loading'));
+    const maxWait = setTimeout(() => mapEl.classList.remove('loading'), 8000);
+    tileLayer.once('load', () => clearTimeout(maxWait));
+    map.addLayer(markers);
+    map.addLayer(campaignMarkers);
+    pontosDeColeta.forEach(p => {
+        const m = L.marker([p.lat, p.lon]).bindPopup(`
+            <b>${p.nome}</b><br>
+            ${p.endereco}<br>
+            <b>Horário:</b> ${p.horario}<br>
+            <b>Aceita:</b> ${p.materiais}
+        `);
+        markers.addLayer(m);
+    });
+    setTimeout(() => map.invalidateSize(true), 300);
+}
+window.addEventListener('resize', () => setTimeout(() => map?.invalidateSize(true), 100));
+
+// === 21 PONTOS DE COLETA ===
+var pontosDeColeta = [
+    {nome:"Barão Geraldo", endereco:"Av. Santa Isabel, s/n", lat:-22.7873, lon:-47.0615, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, óleo de cozinha"},
+    {nome:"Região Central", endereco:"Rua Francisco Theodoro, 1050", lat:-22.9075, lon:-47.0608, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal, eletrônicos pequenos"},
+    {nome:"Jardim Pacaembu", endereco:"Rua Dante Suriane", lat:-22.9004, lon:-47.0563, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro"},
+    {nome:"Jardim Eulina", endereco:"Av. Marechal Rondon", lat:-22.9432, lon:-47.0760, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, óleo usado"},
+    {nome:"Jardim Paranapanema", endereco:"Rua Serra D'Água", lat:-22.9476, lon:-47.1052, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal"},
+    {nome:"Parque Itália (pneus)", endereco:"Av. Pref. Faria Lima, 630", lat:-22.9436, lon:-47.0563, horario:"7h-16h, segunda a sexta, almoço 11h-12h", materiais:"Pneus, baterias, óleo de motor"},
+    {nome:"Parque Itajaí", endereco:"Rua Celso Soares Couto, s/n", lat:-22.9473, lon:-47.0719, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, eletrônicos"},
+    {nome:"Parque São Jorge", endereco:"Rua Plácida Pretini", lat:-22.9520, lon:-47.0800, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal"},
+    {nome:"Jardim São Gabriel", endereco:"Rua Jose Martins Lourenço", lat:-22.9682, lon:-47.0658, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, óleo"},
+    {nome:"Parque Via Norte", endereco:"Rua dos Cambarás, 200", lat:-22.9520, lon:-47.0485, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal"},
+    {nome:"Vida Nova", endereco:"Rua Góia Jr. s/n", lat:-22.9720, lon:-47.0740, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, eletrônicos"},
+    {nome:"Vila Campos Sales", endereco:"Av. São Jose dos Campos, s/n", lat:-22.9710, lon:-47.0550, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal"},
+    {nome:"Vila União", endereco:"Rua Manoel Gomes Ferreira", lat:-22.9790, lon:-47.0680, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, óleo"},
+    {nome:"Sousas", endereco:"Rua Dom Pedro, 464", lat:-22.9780, lon:-47.0565, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal, orgânicos"},
+    {nome:"Carlos Grimaldi", endereco:"Sobre o Viaduto Manoel M. Carvalho", lat:-22.9590, lon:-47.0520, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro"},
+    {nome:"Jardim Marisa", endereco:"Rua Orlando Bortoletti, 217", lat:-22.9640, lon:-47.0650, horario:"7h-19h, almoço 12h-13h", materiais:"Papel, plástico, vidro, metal, eletrônicos"},
+    {nome:"Parque Ecológico Monsenhor Emílio José Salim", endereco:"Av. Heitor Penteado, s/n", lat:-22.8985, lon:-47.0710, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro"},
+    {nome:"Parque Dom Bosco", endereco:"Rua Dom Bosco, s/n", lat:-22.9150, lon:-47.0630, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal"},
+    {nome:"Bosque dos Jequitibás", endereco:"Rua Coronel Quirino, s/n", lat:-22.9060, lon:-47.0570, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, óleo"},
+    {nome:"Escola Estadual Deputado Eduardo Barnabé", endereco:"Rua José de Alencar, s/n", lat:-22.9105, lon:-47.0600, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, vidro, metal"},
+    {nome:"Praça da Paz", endereco:"Rua José de Alencar, s/n", lat:-22.9120, lon:-47.0620, horario:"7h-18h, almoço 11h-12h", materiais:"Papel, plástico, metal, vidro, eletrônicos"}
+];
+
+// === GEOCODE COM CACHE ===
+async function geocode(address) {
+    if (geocodeCache.has(address)) return geocodeCache.get(address);
+    if (geocodeCache.size > 50) geocodeCache.clear();
+    try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}`);
+        const data = await res.json();
+        geocodeCache.set(address, data);
+        return data;
+    } catch (e) {
+        console.error("Erro no geocoding:", e);
+        return [];
+    }
+}
+
+// === BUSCAR CEP ===
+async function buscarCep() {
+    const btn = document.getElementById("btnCep");
+    btn.dataset.original = btn.innerHTML;
+    btn.dataset.loading = "Buscando...";
+    setButtonLoading(btn, true);
+    const input = document.getElementById("cepInput").value.trim();
+    const cep = input.replace(/\D/g, '');
+    const status = document.getElementById("cepStatus");
+   
+    if (!/^\d{8}$/.test(cep)) {
+        status.innerHTML = "<span style='color:#c0392b'>CEP inválido. Use 8 dígitos (ex: 13083000).</span>";
+        setButtonLoading(btn, false);
+        return;
+    }
+    status.innerHTML = "Buscando CEP...";
+    try {
+        const viaCep = await fetch(`https://viacep.com.br/ws/${cep}/json/`).then(r => r.json());
+        if (viaCep.erro) throw new Error("CEP não encontrado");
+        let endereco = `${viaCep.logradouro || ''}, ${viaCep.bairro || ''}, ${viaCep.localidade}, ${viaCep.uf}, Brasil`.replace(/^, |, $/g, '');
+        status.innerHTML = "Localizando no mapa...";
+        const loc = await geocode(endereco);
+        if (loc.length === 0) throw new Error("Endereço não encontrado");
+        const lat = parseFloat(loc[0].lat), lon = parseFloat(loc[0].lon);
+        if (marker) map.removeLayer(marker);
+        if (userCircle) map.removeLayer(userCircle);
+        marker = L.marker([lat, lon], {icon: userIcon}).addTo(map).bindPopup(`<b>Seu CEP</b><br>${endereco}`).openPopup();
+        userCircle = L.circle([lat, lon], {radius: 5000, color: '#FF6600', fillOpacity: 0.2}).addTo(map);
+        map.setView([lat, lon], 14);
+        buscarPontosProximos(lat, lon);
+    } catch (e) {
+        status.innerHTML = `<span style='color:#c0392b'>${e.message}</span>`;
+    }
+    setButtonLoading(btn, false);
+    setTimeout(() => map.invalidateSize(true), 100);
+}
+
+// === BUSCAR PONTOS PRÓXIMOS ===
+function buscarPontosProximos(lat, lon) {
+    const userLatLng = L.latLng(lat, lon);
+    let proximos = pontosDeColeta.filter(p =>
+        userLatLng.distanceTo(L.latLng(p.lat, p.lon)) <= 5000
+    );
+    let msg = `Num raio de 5 km, há ${proximos.length} ponto(s) de coleta.`;
+    if (proximos.length > 0) {
+        msg += "<br><b>Pontos próximos:</b><ul style='margin:8px 0;padding-left:18px;'>";
+        proximos.forEach(p => {
+            msg += `<li><b>${p.nome}</b>: ${p.endereco} (${p.horario})<br><small>${p.materiais}</small></li>`;
+        });
+        msg += "</ul>";
+    }
+    document.getElementById("cepStatus").innerHTML = msg;
+}
+
+// === PEGADA ECOLÓGICA ===
+function calculateEcologicalFootprint() {
+    const meat = parseFloat(document.getElementById('meat').value) || 0;
+    const waste = parseFloat(document.getElementById('waste').value) || 0;
+    const km = parseFloat(document.getElementById('km').value) || 0;
+    const energy = parseFloat(document.getElementById('energy').value) || 0;
+    const totalHectares = (meat * 0.3) + (waste * 0.05) + (km * 0.0008) + (energy * 0.001);
+    const planets = totalHectares / 1.7;
+    let message = `<strong>Sua pegada ecológica:</strong> ${totalHectares.toFixed(2)} hectares globais/ano.<br>`;
+    message += planets <= 1
+        ? `Ótimo! Se todos vivessem como você, precisaríamos de <strong>${planets.toFixed(2)} planeta</strong>.`
+        : `Se todos vivessem como você, precisaríamos de <strong>${planets.toFixed(2)} planetas Terra</strong>.`;
+    message += `<br><small>Dica: reduzir carne, reciclar e economizar energia diminui sua pegada!</small>`;
+    document.getElementById('result').innerHTML = message;
+    document.getElementById('copyResult').style.display = 'block';
+}
+
+// === CAMPANHAS ===
+var campanhas = [
+    {bairro:"Barão Geraldo", titulo:"Mutirão de Coleta de Eletrônicos", data:"10/09/2025", horario:"9h às 15h", local:"Praça da Igreja Matriz", materiais:"Computadores, celulares, pilhas, cabos", detalhes:"Oficina de reaproveitamento.", lat:-22.7873, lon:-47.0615},
+    {bairro:"Cambuí", titulo:"Campanha Verde no Cambuí", data:"15/09/2025", horario:"10h às 16h", local:"Praça Carlos Gomes", materiais:"Plásticos, papel, metal, vidro", detalhes:"Troque 5kg de recicláveis por uma muda nativa.", lat:-22.9000, lon:-47.0500},
+    {bairro:"Taquaral", titulo:"Reciclagem Itinerante", data:"18/09/2025", horario:"8h às 14h", local:"Lagoa do Taquaral (Portão 5)", materiais:"Plásticos, papelão, metais, óleo de cozinha", detalhes:"Coleta itinerante com caminhão.", lat:-22.8800, lon:-47.0600},
+    {bairro:"Taquaral", titulo:"Coleta de Lâmpadas", data:"29/10/2025", horario:"9h às 12h", local:"Supermercado Taquaral", materiais:"Lâmpadas fluorescentes, baterias", detalhes:"Descarte seguro.", lat:-22.8800, lon:-47.0595},
+    {bairro:"Centro", titulo:"Dia da Sustentabilidade", data:"22/09/2025", horario:"10h às 17h", local:"Largo do Rosário", materiais:"Todos os recicláveis", detalhes:"Atividades educativas.", lat:-22.9099, lon:-47.0626},
+    {bairro:"Centro", titulo:"Feira de Reciclagem Centro", data:"01/10/2025", horario:"9h às 15h", local:"Praça Bento Quirino", materiais:"Papel, plástico, vidro, metal", detalhes:"Troca por produtos sustentáveis.", lat:-22.9100, lon:-47.0630},
+    {bairro:"Centro", titulo:"Mutirão de Eletrônicos Centro", data:"15/10/2025", horario:"10h às 16h", local:"Rua 13 de Maio", materiais:"Eletrônicos, cabos, pilhas", detalhes:"Oficinas de reuso.", lat:-22.9095, lon:-47.0620},
+    {bairro:"Sousas", titulo:"EcoFeira", data:"25/09/2025", horario:"8h às 13h", local:"Praça Beira Rio", materiais:"Recicláveis, orgânicos", detalhes:"Troca por hortaliças.", lat:-22.9780, lon:-47.0565},
+    {bairro:"Jardim Eulina", titulo:"Mutirão Limpa Bairro", data:"28/09/2025", horario:"9h às 15h", local:"E.E. Prof. João XXIII", materiais:"Volumosos, eletrodomésticos", detalhes:"Coleta especial.", lat:-22.9432, lon:-47.0760},
+    {bairro:"Vila União", titulo:"Oficina de Compostagem", data:"30/09/2025", horario:"14h às 17h", local:"Associação de Moradores", materiais:"Orgânicos", detalhes:"Aprenda a compostar.", lat:-22.9790, lon:-47.0680},
+    {bairro:"Jardim do DIC", titulo:"Mutirão de Coleta Seletiva", data:"25/11/2025", horario:"8h às 14h", local:"Av. Marginal do DIC", materiais:"Plásticos, papel, vidro, metal", detalhes:"Coleta porta a porta.", lat:-22.9500, lon:-47.1500},
+    {bairro:"Jardim do DIC", titulo:"Oficina de Upcycling", data:"28/11/2025", horario:"15h às 18h", local:"Centro Comunitário do DIC", materiais:"Materiais recicláveis", detalhes:"Transforme em objetos úteis.", lat:-22.9502, lon:-47.1503},
+    {bairro:"Jardim do DIC", titulo:"Dia da Sustentabilidade no DIC", data:"30/11/2025", horario:"9h às 16h", local:"Praça do DIC", materiais:"Todos os recicláveis", detalhes:"Troca por mudas.", lat:-22.9498, lon:-47.1497}
+];
+
+// === BUSCAR CAMPANHA ===
+function buscarCampanha() {
+    clearTimeout(debounceTimeout);
+    debounceTimeout = setTimeout(async () => {
+        const btn = document.getElementById("btnCampanha");
+        btn.dataset.original = btn.innerHTML;
+        btn.dataset.loading = "Buscando...";
+        setButtonLoading(btn, true);
+        const termo = document.getElementById("bairroInput").value.trim().toLowerCase();
+        const box = document.getElementById("campanhaResultados");
+        box.innerHTML = "";
+        if (!termo) {
+            box.innerHTML = "Digite o nome do bairro.";
+            setButtonLoading(btn, false);
+            return;
+        }
+        const resultados = campanhas.filter(c => c.bairro.toLowerCase().includes(termo));
+        if (resultados.length === 0) {
+            box.innerHTML = "Nenhuma campanha programada encontrada para este bairro.";
+            setButtonLoading(btn, false);
+            return;
+        }
+        const list = document.createElement("div");
+        resultados.forEach(c => {
+            const item = document.createElement("div");
+            item.innerHTML = `
+                <div style="font-weight:bold;color:#fff;background:#2e7d32;display:inline-block;padding:2px 6px;border-radius:4px;margin-bottom:4px;">
+                    ${c.titulo}
+                </div><br>
+                <span><strong>Local:</strong> ${c.local} - ${c.bairro}</span><br>
+                <span><strong>Data:</strong> ${c.data} | <strong>Horário:</strong> ${c.horario}</span><br>
+                <span><strong>Aceita:</strong> ${c.materiais}</span><br>
+                <span><em>${c.detalhes}</em></span>
+            `;
+            list.appendChild(item);
+        });
+        box.appendChild(list);
+        campaignMarkers.clearLayers();
+        let hasValidCoords = false;
+        let avgLat = 0, avgLon = 0, count = 0;
+        resultados.forEach(c => {
+            if (c.lat && c.lon && !isNaN(c.lat) && !isNaN(c.lon)) {
+                let m = L.marker([c.lat, c.lon], {icon: redIcon}).bindPopup(`
+                    <b>${c.titulo}</b><br>
+                    ${c.local} - ${c.bairro}<br>
+                    <b>Data:</b> ${c.data} | <b>Horário:</b> ${c.horario}<br>
+                    <b>Aceita:</b> ${c.materiais}<br>
+                    ${c.detalhes}
+                `);
+                campaignMarkers.addLayer(m);
+                avgLat += c.lat;
+                avgLon += c.lon;
+                count++;
+                hasValidCoords = true;
+            }
+        });
+        if (hasValidCoords) {
+            map.setView([avgLat / count, avgLon / count], 14);
+        } else {
+            let endereco = termo + ", Campinas, SP, Brasil";
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(endereco)}`)
+            .then(res => res.json())
+            .then(loc => {
+                if (loc.length > 0) {
+                    const lat = parseFloat(loc[0].lat);
+                    const lon = parseFloat(loc[0].lon);
+                    map.setView([lat, lon], 14);
+                } else {
+                    map.setView([-22.9099, -47.0626], 12);
+                }
+            }).catch(() => {
+                map.setView([-22.9099, -47.0626], 12);
+            });
+        }
+        setButtonLoading(btn, false);
+        setTimeout(() => map.invalidateSize(true), 300);
+    }, 500);
+}
+
+// === LIMPAR MAPA ===
+function limparMapa() {
+    if (marker) map.removeLayer(marker);
+    if (userCircle) map.removeLayer(userCircle);
+    campaignMarkers.clearLayers();
+    document.getElementById("cepStatus").innerHTML = "";
+    document.getElementById("campanhaResultados").innerHTML = "";
+    map.setView([-22.9099, -47.0626], 12);
+}
+
+// === USAR LOCALIZAÇÃO ===
+function usarLocalizacao() {
+    const btn = document.getElementById("btnGeo");
+    btn.dataset.original = btn.innerHTML;
+    btn.dataset.loading = "Detectando...";
+    setButtonLoading(btn, true);
+    const status = document.getElementById("cepStatus");
+    if (!navigator.geolocation) {
+        status.innerHTML = "Geolocalização não suportada.";
+        setButtonLoading(btn, false);
+        return;
+    }
+    status.innerHTML = "Detectando localização... (pode demorar até 30s)";
+    navigator.geolocation.getCurrentPosition(
+        pos => {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            const accuracy = pos.coords.accuracy;
+            map.setView([lat, lon], 15);
+            if (marker) map.removeLayer(marker);
+            if (userCircle) map.removeLayer(userCircle);
+            marker = L.marker([lat, lon], {icon: userIcon})
+                .addTo(map)
+                .bindPopup(`Você está aqui<br>Precisão: ±${Math.round(accuracy)}m`)
+                .openPopup();
+            userCircle = L.circle([lat, lon], {
+                radius: 5000,
+                color: '#FF6600',
+                fillOpacity: 0.2
+            }).addTo(map);
+            buscarPontosProximos(lat, lon);
+            status.innerHTML = `Localização detectada! (±${Math.round(accuracy)}m)`;
+            setButtonLoading(btn, false);
+        },
+        err => {
+            let msg = "Não foi possível obter localização.";
+            if (err.code === 1) msg = "Permissão negada.";
+            if (err.code === 2) msg = "Erro de GPS/rede.";
+            if (err.code === 3) msg = "Tempo esgotado.";
+            status.innerHTML = msg;
+            setButtonLoading(btn, false);
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 30000,
+            maximumAge: 0
+        }
+    );
+}
+
+// === CARREGAMENTO INICIAL ===
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#btnCep, #btnGeo, #btnCampanha').forEach(btn => {
+        btn.dataset.original = btn.innerHTML;
+    });
+    initMap();
+});
+</script>
+
+<!-- 3. SCRIPT DO MENU (coloque antes do </body>, pode apagar qualquer outro script de menu que tenha) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.hamburger');
+    const menu = document.querySelector('nav ul');
+
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            btn.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Fecha ao clicar em qualquer link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('open');
+                btn.classList.remove('active');
+                btn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+});
+</script>
+
+</body>
+</html>
